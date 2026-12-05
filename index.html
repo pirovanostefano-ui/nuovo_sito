@@ -7,6 +7,9 @@
     <script>
         (function() {
             try {
+                if (window.self !== window.top) document.documentElement.classList.add('in-preview-frame');
+            } catch (e) { document.documentElement.classList.add('in-preview-frame'); }
+            try {
                 const savedTheme = localStorage.getItem('sp-theme');
                 if (savedTheme === 'dark' || savedTheme === 'light') {
                     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -40,6 +43,18 @@
                     <a href="#chi-sono" class="">Chi Sono</a>
                 </nav>
 
+                <div class="view-switch" role="group" aria-label="Anteprima del sito">
+                    <button type="button" class="view-switch-btn active" id="viewDesktop" data-view="desktop" aria-pressed="true" title="Visualizza il sito in modalità desktop" aria-label="Visualizza il sito in modalità desktop">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>
+                    </button>
+                    <button type="button" class="view-switch-btn" id="viewTablet" data-view="tablet" aria-pressed="false" title="Visualizza il sito in modalità tablet" aria-label="Visualizza il sito in modalità tablet">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+                    </button>
+                    <button type="button" class="view-switch-btn" id="viewMobile" data-view="mobile" aria-pressed="false" title="Visualizza il sito in modalità cellulare" aria-label="Visualizza il sito in modalità cellulare">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+                    </button>
+                </div>
+
                 <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro" title="Passa a layout scuro">
                     <span class="theme-icon" id="themeIcon" aria-hidden="true">&#9790;</span>
                     <span class="theme-label" id="themeLabel">Scuro</span>
@@ -56,9 +71,9 @@
 
     <main class="container main-content">
         
-<section class="editorial-hero scenic-hero-banner rotating-bg-hero scenic-split" id="scenicHeroRotator" aria-label="Diario Visuale e Logbook">
+<section class="editorial-hero scenic-hero-banner rotating-bg-hero scenic-split" id="scenicHeroRotator" aria-label="DIARIO VISUALE &amp; LOGBOOK">
     <div class="scenic-hero-inner">
-        <span class="scenic-kicker">DIARIO VISUALE &amp; LOGBOOK</span>
+        <span class="scenic-kicker">DIARIO VISUALE & LOGBOOK</span>
         <h1 class="scenic-title">Stefano Pirovano<br>Fotografia di Viaggio, Diari, Aviazione & Video</h1>
         <p class="scenic-subtitle">Benvenuti nel mio spazio personale sul web. Qui raccolgo i miei scatti in giro per il mondo, i diari di viaggio, la fotografia aeronautica e i miei video.</p>
     </div>
@@ -83,15 +98,49 @@
     
 </section>
 
+<!-- Novità dal sito -->
+
+<section class="news-strip" aria-label="Novità">
+    <div class="news-strip-label"><span class="news-strip-dot" aria-hidden="true"></span>Novità</div>
+    <div class="news-strip-items">
+        
+        <a href="aeronautica-aviazione-militare.html#aeronautica-militare" class="news-item">
+            <span class="news-item-thumb news-thumb-aeronautica"><img src="assets/images/005_Aeronautica_Militare_AERONAUTICA MILITARE_aeronautica_militare_012_thumb.webp" alt="" loading="lazy"></span>
+            <span class="news-item-text">
+                <span class="news-item-meta"><span class="news-badge news-badge-aeronautica">Aeronautica</span><span class="news-date">24 ott 2023</span></span>
+                <span class="news-item-title">Aeronautica Militare</span>
+            </span>
+        </a>
+        
+        <a href="aeronautica-aviazione-militare.html#elicotteri-militari-italiani" class="news-item">
+            <span class="news-item-thumb news-thumb-aeronautica"><img src="assets/images/005_Aeronautica_Militare_ELICOTTERI MILITARI ITALIANI_aeronautica_militare_045_thumb.webp" alt="" loading="lazy"></span>
+            <span class="news-item-text">
+                <span class="news-item-meta"><span class="news-badge news-badge-aeronautica">Aeronautica</span><span class="news-date">24 ott 2023</span></span>
+                <span class="news-item-title">Elicotteri Militari Italiani</span>
+            </span>
+        </a>
+        
+        <a href="aeronautica-aviazione-militare.html#frecce-tricolori-pan" class="news-item">
+            <span class="news-item-thumb news-thumb-aeronautica"><img src="assets/images/005_Aeronautica_Militare_FRECCE TRICOLORI - PAN_aeronautica_militare_001_thumb.webp" alt="" loading="lazy"></span>
+            <span class="news-item-text">
+                <span class="news-item-meta"><span class="news-badge news-badge-aeronautica">Aeronautica</span><span class="news-date">24 ott 2023</span></span>
+                <span class="news-item-title">Frecce Tricolori Pan</span>
+            </span>
+        </a>
+        
+    </div>
+</section>
+
+
 <!-- Sezione Foto in Viaggio -->
 <section id="foto-in-viaggio" class="showcase-card vertical-section-card" style="margin-bottom: 1.5rem;">
     <div class="showcase-head compact">
         <div>
-            <span class="section-tag">Galleria per Area</span>
+            
             <h2>Foto in Viaggio</h2>
-            <p class="section-intro-copy foto-viaggio-intro">Spesso le fotografie raccontano molto più di tante parole: questo è il motivo per il quale ho deciso di pubblicare alcune photogallery dei luoghi più belli che ho visitato in Italia, in Europa ma anche in giro per il mondo.</p>
+            <p class="section-intro-copy foto-viaggio-intro">Una fotografia vale più di mille parole, e certi luoghi ne meritano molte di più. Sfoglia le gallerie dei posti che mi sono rimasti nel cuore, dalle Alpi italiane alle coste d'Europa, fino ai grandi spazi dall'altra parte del mondo.</p>
         </div>
-        <a href="foto-viaggio.html" class="showcase-link">Tutte le aree &rarr;</a>
+        <a href="foto-viaggio.html" class="showcase-link">Tutte le aree →</a>
     </div>
 
     
@@ -110,7 +159,7 @@
                 <span class="pill-tag">0 viaggi • 0 foto</span>
                 <h3 class="foto-area-card-title">Italia</h3>
                 <p class="trip-box-place">Gallerie dedicate per ogni viaggio</p>
-                <span class="trip-box-cta">Apri Italia &rarr;</span>
+                <span class="trip-box-cta">Apri Italia →</span>
             </div>
         </a>
         
@@ -119,14 +168,14 @@
         <a href="foto-viaggio-europa.html" class="trip-selector-box">
             <div class="trip-box-thumb">
                 
-                    <img src="assets/images/001_Viaggi_Europa_Alsazia_Alsazia_sito_7_copertina_thumb.webp" alt="Europa" loading="lazy">
+                    <div class="region-placeholder-bg"></div>
                 
             </div>
             <div class="trip-box-body">
-                <span class="pill-tag">21 viaggi • 1139 foto</span>
+                <span class="pill-tag">0 viaggi • 0 foto</span>
                 <h3 class="foto-area-card-title">Europa</h3>
                 <p class="trip-box-place">Gallerie dedicate per ogni viaggio</p>
-                <span class="trip-box-cta">Apri Europa &rarr;</span>
+                <span class="trip-box-cta">Apri Europa →</span>
             </div>
         </a>
         
@@ -135,14 +184,14 @@
         <a href="foto-viaggio-stati-uniti.html" class="trip-selector-box">
             <div class="trip-box-thumb">
                 
-                    <img src="assets/images/001_Viaggi_USA_Arches_USA_Arches_sito_5_copertina_thumb.webp" alt="Stati Uniti" loading="lazy">
+                    <div class="region-placeholder-bg"></div>
                 
             </div>
             <div class="trip-box-body">
-                <span class="pill-tag">8 viaggi • 214 foto</span>
+                <span class="pill-tag">0 viaggi • 0 foto</span>
                 <h3 class="foto-area-card-title">Stati Uniti</h3>
                 <p class="trip-box-place">Gallerie dedicate per ogni viaggio</p>
-                <span class="trip-box-cta">Apri Stati Uniti &rarr;</span>
+                <span class="trip-box-cta">Apri Stati Uniti →</span>
             </div>
         </a>
         
@@ -158,7 +207,7 @@
                 <span class="pill-tag">0 viaggi • 0 foto</span>
                 <h3 class="foto-area-card-title">Asia&Africa</h3>
                 <p class="trip-box-place">Gallerie dedicate per ogni viaggio</p>
-                <span class="trip-box-cta">Apri Asia&Africa &rarr;</span>
+                <span class="trip-box-cta">Apri Asia&Africa →</span>
             </div>
         </a>
         
@@ -170,13 +219,27 @@
     <section id="diari-di-viaggio" class="showcase-card vertical-section-card">
         <div class="showcase-head compact">
             <div>
-                <span class="section-tag">Racconti</span>
+                
                 <h2>Diari di Viaggio</h2>
-                <p class="section-intro-copy">In questa sezione del sito potete trovare alcuni diari di viaggio o piu’ genericamente degli appunti di viaggio che ho scritto con passione nel corso dei miei viaggi in giro per il mondo. Spero possano essere lo spunto per replicare o per impostare viaggi analoghi</p>
+                
             </div>
-            <a href="diari-viaggio.html" class="showcase-link">Tutte le sezioni &rarr;</a>
+            <a href="diari-viaggio.html" class="showcase-link">Tutte le sezioni →</a>
         </div>
         <div class="aero-three-grid mainpage-aero-grid">
+            
+            
+            <div class="trip-selector-box static-notes-box diari-center-seamless">
+                
+                
+                <p class="diari-center-text">In questa sezione del sito potete trovare alcuni diari di viaggio o piu’ genericamente degli appunti di viaggio che ho scritto con passione nel corso dei miei viaggi in giro per il mondo. Spero possano essere lo spunto per replicare o per impostare viaggi analoghi</p>
+                
+                
+                <div class="diari-center-img-wrap">
+                    <img src="assets/images/diari_diari_center_illustrazione_thumb.webp" alt="" class="diari-center-img" loading="lazy">
+                </div>
+                
+            </div>
+            
             
             
             <a href="diari-viaggio-europa.html" class="trip-selector-box">
@@ -190,20 +253,6 @@
                     <span class="trip-box-cta">Apri Europa &rarr;</span>
                 </div>
             </a>
-            
-            
-            
-            <div class="trip-selector-box static-notes-box diari-center-seamless">
-                <h3 class="static-box-title">Appunti di Viaggio</h3>
-                
-                <p class="diari-center-text">In questa sezione del sito potete trovare alcuni diari di viaggio o piu’ genericamente degli appunti di viaggio che ho scritto con passione nel corso dei miei viaggi in giro per il mondo. Spero possano essere lo spunto per replicare o per impostare viaggi analoghi</p>
-                
-                
-                <div class="diari-center-img-wrap">
-                    <img src="assets/images/diari_diari_center_illustrazione_thumb.webp" alt="" class="diari-center-img" loading="lazy">
-                </div>
-                
-            </div>
             
             
             
@@ -226,10 +275,10 @@
     <section id="fotografia-aeronautica" class="showcase-card vertical-section-card">
         <div class="showcase-head compact">
             <div>
-                <span class="section-tag tag-sky">Cieli &amp; Motori</span>
+                
                 <h2>Fotografia Aeronautica</h2>
             </div>
-            <a href="fotografia-aeronautica.html" class="showcase-link">Tutte le categorie &rarr;</a>
+            <a href="fotografia-aeronautica.html" class="showcase-link">Tutte le categorie →</a>
         </div>
         <div class="aero-three-grid mainpage-aero-grid">
             
@@ -247,10 +296,10 @@
             
             <a href="aeronautica-elisoccorso.html" class="trip-selector-box">
                 <div class="trip-box-thumb">
-                    <img src="assets/images/003_Elisoccorso_EMS_AirZermatt_EMS_AirZermatt_010_copertina_thumb.webp" alt="Elisoccorso" loading="lazy">
+                    <img src="assets/images/003_Elisoccorso_EMS_AirZermatt_EMS_AirZermatt_001_thumb.webp" alt="Elisoccorso" loading="lazy">
                 </div>
                 <div class="trip-box-body">
-                    <span class="pill-tag pill-sky">88 foto</span>
+                    <span class="pill-tag pill-sky">81 foto</span>
                     <h3 class="section-card-title">Elisoccorso</h3>
                     <p class="trip-box-place">Missioni HEMS, elisuperfici alpine e soccorso sanitario</p>
                     <span class="trip-box-cta">Apri galleria Elisoccorso &rarr;</span>
@@ -275,54 +324,57 @@
     <section id="video" class="showcase-card vertical-section-card">
         <div class="showcase-head compact">
             <div>
-                <span class="section-tag">SHOWREEL</span>
+                
                 <h2>Video</h2>
             </div>
-            <a href="video.html" class="showcase-link">Tutti i video &rarr;</a>
+            <a href="video.html" class="showcase-link">Tutti i video →</a>
         </div>
         <div class="aero-three-grid mainpage-aero-grid">
             
             
-            
-            <a href="video-i-miei-video-in-viaggio.html" class="trip-selector-box">
-                <div class="trip-box-thumb">
-                    <img src="assets/images/viaggi_kyoto_thumb.webp" alt="I MIEI VIDEO IN VIAGGIO" loading="lazy">
-                </div>
-                <div class="trip-box-body">
-                    <span class="pill-tag">0 video</span>
-                    <h3 class="section-card-title">I MIEI VIDEO IN VIAGGIO</h3>
-                    <p class="trip-box-place">Itinerari, coste, montagne e racconti in movimento</p>
-                    <span class="trip-box-cta">Apri I MIEI VIDEO IN VIAGGIO &rarr;</span>
-                </div>
-            </a>
-            
-            
-            
             <div class="trip-selector-box static-notes-box diari-center-seamless video-center-seamless">
-                <h3 class="static-box-title">I MIGLIORI VIDEO SUL MIO CANALE YOUTUBE</h3>
+                <h3 class="static-box-title">Il mondo in movimento</h3>
                 
-                <p class="diari-center-text">Non sono un grande appassionato nella creazione dei video ma sul mio canale ve ne sono alcuni che, a mio giudizio, meritano di essere visti.</p>
+                <p class="diari-center-text">Non sono un videomaker di professione, ma quando la fotografia non basta lascio parlare le immagini in movimento. Sul mio canale YouTube trovi i video a cui sono più legato: viaggi, cammini e voli.</p>
                 
                 <a href="video.html" class="youtube-logo-badge" aria-label="Canale YouTube">
                     <svg viewBox="0 0 68 48" width="64" height="45" aria-hidden="true">
                         <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"/>
                         <path d="M 45,24 27,14 27,34" fill="#FFFFFF"/>
                     </svg>
+                    <span>Vai al canale YouTube →</span>
                 </a>
             </div>
             
             
             
             
-            <a href="video-i-miei-video-in-volo.html" class="trip-selector-box">
+            <a href="video-i-miei-video-in-viaggio.html" class="trip-selector-box">
                 <div class="trip-box-thumb">
-                    <img src="assets/images/aeronautica_frecce_thumb.webp" alt="I MIEI VIDEO IN VOLO" loading="lazy">
+                    <img src="assets/images/viaggi_kyoto_thumb.webp" alt="I miei video in viaggio" loading="lazy">
+                    <span class="video-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                    <span class="photo-count-badge">0 video</span>
                 </div>
                 <div class="trip-box-body">
-                    <span class="pill-tag">0 video</span>
-                    <h3 class="section-card-title">I MIEI VIDEO IN VOLO</h3>
+                    <h3 class="section-card-title">I miei video in viaggio</h3>
+                    <p class="trip-box-place">Itinerari, coste, montagne e racconti in movimento</p>
+                    <span class="trip-box-cta">Guarda i video →</span>
+                </div>
+            </a>
+            
+            
+            
+            
+            <a href="video-i-miei-video-in-volo.html" class="trip-selector-box">
+                <div class="trip-box-thumb">
+                    <img src="assets/images/aeronautica_frecce_thumb.webp" alt="I miei video in volo" loading="lazy">
+                    <span class="video-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                    <span class="photo-count-badge">0 video</span>
+                </div>
+                <div class="trip-box-body">
+                    <h3 class="section-card-title">I miei video in volo</h3>
                     <p class="trip-box-place">Decolli, passaggi bassi, airshow e operazioni in quota</p>
-                    <span class="trip-box-cta">Apri I MIEI VIDEO IN VOLO &rarr;</span>
+                    <span class="trip-box-cta">Guarda i video →</span>
                 </div>
             </a>
             
@@ -333,16 +385,19 @@
 
 <!-- Sezione Chi Sono in fondo alla mainpage -->
 <section id="chi-sono" class="showcase-card about-bottom-section">
-    <div class="showcase-head compact">
-        <div>
-            <span class="section-tag">Profilo</span>
-            <h2>Chi Sono</h2>
-        </div>
-    </div>
+    <h2 class="visually-hidden-title">Chi Sono</h2>
     <div class="about-bottom-grid about-right-portrait-grid">
         <div class="about-bottom-body">
+            <span class="about-role">Fotografia di Viaggio, Diari, Aviazione & Video</span>
             <h3>Stefano Pirovano</h3>
             <p>Mi chiamo Stefano Pirovano. Questo sito nasce come spazio personale in cui raccogliere le mie passioni più grandi: esplorare nuovi luoghi con la macchina fotografica al collo, annotare storie e itinerari nei diari di viaggio, seguire da vicino il mondo dell'aviazione e montare riprese video da terra e in quota.</p>
+            <div class="about-bottom-actions about-home-buttons">
+                <a href="chi-sono.html" class="btn-outline">Vai alla pagina Chi Sono →</a>
+                <a href="paesi-visitati.html" class="btn-outline btn-with-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>Paesi visitati →</span>
+                </a>
+            </div>
             <div class="social-links-row" aria-label="Riferimenti social e contatti">
                 
                 <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook">
@@ -370,15 +425,11 @@
                 </a>
                 
             </div>
-            <div class="about-bottom-actions">
-                <a href="chi-sono.html" class="btn-solid">Vai alla pagina Chi Sono &rarr;</a>
-                
-                <a href="mailto:info@stefanopirovano.it" class="btn-outline">info@stefanopirovano.it</a>
-                
-            </div>
         </div>
-        <div class="portrait-frame about-bottom-portrait about-portrait-far-right">
-            <img src="assets/images/profilo_thumb.webp" alt="Stefano Pirovano" class="portrait-img">
+        <div class="about-home-photo-col">
+            <div class="portrait-frame about-bottom-portrait about-portrait-far-right">
+                <img src="assets/images/profilo_home_thumb.webp" alt="Stefano Pirovano" class="portrait-img">
+            </div>
         </div>
     </div>
 </section>
@@ -431,6 +482,7 @@
                         localStorage.setItem('sp-theme', nextTheme);
                     } catch (e) {}
                     aggiornaUITheme(nextTheme);
+                    if (window.spInviaTemaAnteprima) window.spInviaTemaAnteprima(nextTheme);
                 });
             }
         })();
@@ -645,5 +697,101 @@
 })();
 </script>
 
+    <script>
+    (function () {
+        const DIMENSIONI = { tablet: { w: 820, h: 1180, etichetta: 'Tablet' }, mobile: { w: 390, h: 844, etichetta: 'Cellulare' } };
+        const inFrame = document.documentElement.classList.contains('in-preview-frame');
+
+        // Dentro l'anteprima: accetta il cambio tema inviato dalla pagina esterna
+        if (inFrame) {
+            window.addEventListener('message', function (e) {
+                if (e.source !== window.parent || !e.data || (e.data.spTheme !== 'dark' && e.data.spTheme !== 'light')) return;
+                document.documentElement.setAttribute('data-theme', e.data.spTheme);
+                const scuro = e.data.spTheme === 'dark';
+                const ic = document.getElementById('themeIcon'), lb = document.getElementById('themeLabel'), bt = document.getElementById('themeToggle');
+                if (ic) ic.innerHTML = scuro ? '&#9728;' : '&#9790;';
+                if (lb) lb.textContent = scuro ? 'Chiaro' : 'Scuro';
+                if (bt) { bt.setAttribute('title', scuro ? 'Passa a layout chiaro' : 'Passa a layout scuro'); bt.setAttribute('aria-pressed', scuro ? 'true' : 'false'); }
+            });
+            return;
+        }
+
+        const botoni = Array.from(document.querySelectorAll('.view-switch-btn'));
+        const header = document.querySelector('.site-header');
+        if (!botoni.length || !header) return;
+        let overlay = null, frame = null, corrente = null;
+
+        function temaAttuale() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        window.spInviaTemaAnteprima = function (tema) {
+            if (frame && frame.contentWindow) frame.contentWindow.postMessage({ spTheme: tema }, '*');
+        };
+
+        function adattaCornice() {
+            if (!overlay) return;
+            const top = header.offsetHeight;
+            overlay.style.top = top + 'px';
+            const d = DIMENSIONI[corrente];
+            const dispH = window.innerHeight - top - 32;
+            const dispW = window.innerWidth - 32;
+            const h = Math.max(320, Math.min(d.h, dispH));
+            const w = Math.min(d.w, dispW);
+            frame.style.width = w + 'px';
+            frame.style.height = h + 'px';
+        }
+
+        function chiudi() {
+            if (overlay) { overlay.remove(); overlay = null; frame = null; }
+            corrente = null;
+            document.body.classList.remove('preview-attiva');
+            botoni.forEach(function (b) {
+                const att = b.getAttribute('data-view') === 'desktop';
+                b.classList.toggle('active', att);
+                b.setAttribute('aria-pressed', att ? 'true' : 'false');
+            });
+            try { sessionStorage.removeItem('sp-view'); } catch (e) {}
+        }
+
+        function apri(modo) {
+            if (!DIMENSIONI[modo]) return;
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.className = 'preview-overlay';
+                overlay.innerHTML = '<div class="preview-etichetta"></div><iframe class="preview-frame" title="Anteprima del sito"></iframe>';
+                document.body.appendChild(overlay);
+                frame = overlay.querySelector('iframe');
+                frame.addEventListener('load', function () { window.spInviaTemaAnteprima(temaAttuale()); });
+                frame.src = window.location.href;
+            }
+            corrente = modo;
+            overlay.querySelector('.preview-etichetta').textContent = DIMENSIONI[modo].etichetta + ' \u2022 ' + DIMENSIONI[modo].w + ' px \u2022 premi il pulsante desktop (o Esc) per tornare alla versione completa';
+            document.body.classList.add('preview-attiva');
+            botoni.forEach(function (b) {
+                const att = b.getAttribute('data-view') === modo;
+                b.classList.toggle('active', att);
+                b.setAttribute('aria-pressed', att ? 'true' : 'false');
+            });
+            try { sessionStorage.setItem('sp-view', modo); } catch (e) {}
+            adattaCornice();
+        }
+
+        botoni.forEach(function (b) {
+            b.addEventListener('click', function () {
+                const modo = b.getAttribute('data-view');
+                if (modo === 'desktop' || corrente === modo) chiudi(); else apri(modo);
+            });
+        });
+        window.addEventListener('resize', adattaCornice);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay && !document.getElementById('lightbox').classList.contains('open')) chiudi(); });
+
+        // Se si cambia pagina dal menu principale, l'anteprima resta attiva
+        try {
+            const salvato = sessionStorage.getItem('sp-view');
+            if (salvato && window.matchMedia('(min-width: 1000px)').matches) apri(salvato);
+        } catch (e) {}
+    })();
+    </script>
 </body>
 </html>

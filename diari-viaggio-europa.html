@@ -7,6 +7,9 @@
     <script>
         (function() {
             try {
+                if (window.self !== window.top) document.documentElement.classList.add('in-preview-frame');
+            } catch (e) { document.documentElement.classList.add('in-preview-frame'); }
+            try {
                 const savedTheme = localStorage.getItem('sp-theme');
                 if (savedTheme === 'dark' || savedTheme === 'light') {
                     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -39,6 +42,18 @@
                     <a href="index.html#video" class="">Video</a>
                     <a href="index.html#chi-sono" class="">Chi Sono</a>
                 </nav>
+
+                <div class="view-switch" role="group" aria-label="Anteprima del sito">
+                    <button type="button" class="view-switch-btn active" id="viewDesktop" data-view="desktop" aria-pressed="true" title="Visualizza il sito in modalità desktop" aria-label="Visualizza il sito in modalità desktop">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>
+                    </button>
+                    <button type="button" class="view-switch-btn" id="viewTablet" data-view="tablet" aria-pressed="false" title="Visualizza il sito in modalità tablet" aria-label="Visualizza il sito in modalità tablet">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+                    </button>
+                    <button type="button" class="view-switch-btn" id="viewMobile" data-view="mobile" aria-pressed="false" title="Visualizza il sito in modalità cellulare" aria-label="Visualizza il sito in modalità cellulare">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+                    </button>
+                </div>
 
                 <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro" title="Passa a layout scuro">
                     <span class="theme-icon" id="themeIcon" aria-hidden="true">&#9790;</span>
@@ -136,6 +151,7 @@
                         localStorage.setItem('sp-theme', nextTheme);
                     } catch (e) {}
                     aggiornaUITheme(nextTheme);
+                    if (window.spInviaTemaAnteprima) window.spInviaTemaAnteprima(nextTheme);
                 });
             }
         })();
@@ -236,5 +252,101 @@
         });
     </script>
     
+    <script>
+    (function () {
+        const DIMENSIONI = { tablet: { w: 820, h: 1180, etichetta: 'Tablet' }, mobile: { w: 390, h: 844, etichetta: 'Cellulare' } };
+        const inFrame = document.documentElement.classList.contains('in-preview-frame');
+
+        // Dentro l'anteprima: accetta il cambio tema inviato dalla pagina esterna
+        if (inFrame) {
+            window.addEventListener('message', function (e) {
+                if (e.source !== window.parent || !e.data || (e.data.spTheme !== 'dark' && e.data.spTheme !== 'light')) return;
+                document.documentElement.setAttribute('data-theme', e.data.spTheme);
+                const scuro = e.data.spTheme === 'dark';
+                const ic = document.getElementById('themeIcon'), lb = document.getElementById('themeLabel'), bt = document.getElementById('themeToggle');
+                if (ic) ic.innerHTML = scuro ? '&#9728;' : '&#9790;';
+                if (lb) lb.textContent = scuro ? 'Chiaro' : 'Scuro';
+                if (bt) { bt.setAttribute('title', scuro ? 'Passa a layout chiaro' : 'Passa a layout scuro'); bt.setAttribute('aria-pressed', scuro ? 'true' : 'false'); }
+            });
+            return;
+        }
+
+        const botoni = Array.from(document.querySelectorAll('.view-switch-btn'));
+        const header = document.querySelector('.site-header');
+        if (!botoni.length || !header) return;
+        let overlay = null, frame = null, corrente = null;
+
+        function temaAttuale() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        window.spInviaTemaAnteprima = function (tema) {
+            if (frame && frame.contentWindow) frame.contentWindow.postMessage({ spTheme: tema }, '*');
+        };
+
+        function adattaCornice() {
+            if (!overlay) return;
+            const top = header.offsetHeight;
+            overlay.style.top = top + 'px';
+            const d = DIMENSIONI[corrente];
+            const dispH = window.innerHeight - top - 32;
+            const dispW = window.innerWidth - 32;
+            const h = Math.max(320, Math.min(d.h, dispH));
+            const w = Math.min(d.w, dispW);
+            frame.style.width = w + 'px';
+            frame.style.height = h + 'px';
+        }
+
+        function chiudi() {
+            if (overlay) { overlay.remove(); overlay = null; frame = null; }
+            corrente = null;
+            document.body.classList.remove('preview-attiva');
+            botoni.forEach(function (b) {
+                const att = b.getAttribute('data-view') === 'desktop';
+                b.classList.toggle('active', att);
+                b.setAttribute('aria-pressed', att ? 'true' : 'false');
+            });
+            try { sessionStorage.removeItem('sp-view'); } catch (e) {}
+        }
+
+        function apri(modo) {
+            if (!DIMENSIONI[modo]) return;
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.className = 'preview-overlay';
+                overlay.innerHTML = '<div class="preview-etichetta"></div><iframe class="preview-frame" title="Anteprima del sito"></iframe>';
+                document.body.appendChild(overlay);
+                frame = overlay.querySelector('iframe');
+                frame.addEventListener('load', function () { window.spInviaTemaAnteprima(temaAttuale()); });
+                frame.src = window.location.href;
+            }
+            corrente = modo;
+            overlay.querySelector('.preview-etichetta').textContent = DIMENSIONI[modo].etichetta + ' \u2022 ' + DIMENSIONI[modo].w + ' px \u2022 premi il pulsante desktop (o Esc) per tornare alla versione completa';
+            document.body.classList.add('preview-attiva');
+            botoni.forEach(function (b) {
+                const att = b.getAttribute('data-view') === modo;
+                b.classList.toggle('active', att);
+                b.setAttribute('aria-pressed', att ? 'true' : 'false');
+            });
+            try { sessionStorage.setItem('sp-view', modo); } catch (e) {}
+            adattaCornice();
+        }
+
+        botoni.forEach(function (b) {
+            b.addEventListener('click', function () {
+                const modo = b.getAttribute('data-view');
+                if (modo === 'desktop' || corrente === modo) chiudi(); else apri(modo);
+            });
+        });
+        window.addEventListener('resize', adattaCornice);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay && !document.getElementById('lightbox').classList.contains('open')) chiudi(); });
+
+        // Se si cambia pagina dal menu principale, l'anteprima resta attiva
+        try {
+            const salvato = sessionStorage.getItem('sp-view');
+            if (salvato && window.matchMedia('(min-width: 1000px)').matches) apri(salvato);
+        } catch (e) {}
+    })();
+    </script>
 </body>
 </html>

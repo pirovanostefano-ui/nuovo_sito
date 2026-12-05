@@ -7,6 +7,9 @@
     <script>
         (function() {
             try {
+                if (window.self !== window.top) document.documentElement.classList.add('in-preview-frame');
+            } catch (e) { document.documentElement.classList.add('in-preview-frame'); }
+            try {
                 const savedTheme = localStorage.getItem('sp-theme');
                 if (savedTheme === 'dark' || savedTheme === 'light') {
                     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -40,6 +43,18 @@
                     <a href="index.html#chi-sono" class="">Chi Sono</a>
                 </nav>
 
+                <div class="view-switch" role="group" aria-label="Anteprima del sito">
+                    <button type="button" class="view-switch-btn active" id="viewDesktop" data-view="desktop" aria-pressed="true" title="Visualizza il sito in modalità desktop" aria-label="Visualizza il sito in modalità desktop">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>
+                    </button>
+                    <button type="button" class="view-switch-btn" id="viewTablet" data-view="tablet" aria-pressed="false" title="Visualizza il sito in modalità tablet" aria-label="Visualizza il sito in modalità tablet">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+                    </button>
+                    <button type="button" class="view-switch-btn" id="viewMobile" data-view="mobile" aria-pressed="false" title="Visualizza il sito in modalità cellulare" aria-label="Visualizza il sito in modalità cellulare">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+                    </button>
+                </div>
+
                 <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Cambia tema chiaro o scuro" title="Passa a layout scuro">
                     <span class="theme-icon" id="themeIcon" aria-hidden="true">&#9790;</span>
                     <span class="theme-label" id="themeLabel">Scuro</span>
@@ -69,247 +84,15 @@
     <p class="page-sub">Seleziona un viaggio per aprire la pagina dedicata con la relativa galleria di foto.</p>
 </div>
 
-<div class="area-switch-bar">
-    <a href="foto-viaggio-italia.html" class="area-chip ">Italia (0 viaggi)</a>
-    <a href="foto-viaggio-europa.html" class="area-chip active">Europa (21 viaggi)</a>
-    <a href="foto-viaggio-stati-uniti.html" class="area-chip ">Stati Uniti (8 viaggi)</a>
-    <a href="foto-viaggio-asia-africa.html" class="area-chip ">Asia&amp;Africa (0 viaggi)</a>
-</div>
-
 <div class="trips-ten-grid">
     
-    <a href="viaggio-europa-alsazia.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Alsazia_Alsazia_sito_7_copertina_thumb.webp" alt="Alsazia" loading="lazy">
-            <span class="photo-count-badge">24 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Alsazia</h3>
-            <p class="trip-box-place">Alsazia, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-barcellona.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Barcellona_Barcellona_sito_12_copertina_thumb.webp" alt="Barcellona" loading="lazy">
-            <span class="photo-count-badge">58 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Barcellona</h3>
-            <p class="trip-box-place">Barcellona, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-bretagna.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Bretagna_Bretagna_sito_16_copertina_thumb.webp" alt="Bretagna" loading="lazy">
-            <span class="photo-count-badge">42 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Bretagna</h3>
-            <p class="trip-box-place">Bretagna, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-cicladi.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Cicladi_Cicladi_sito_47_copertina_thumb.webp" alt="Cicladi" loading="lazy">
-            <span class="photo-count-badge">50 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Cicladi</h3>
-            <p class="trip-box-place">Cicladi, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-d-day.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_D-Day_DDay_sito_1_copertina_thumb.webp" alt="D Day" loading="lazy">
-            <span class="photo-count-badge">28 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>D Day</h3>
-            <p class="trip-box-place">D Day, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-dachau.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Dachau_Dachau_sito_1_copertina_thumb.webp" alt="Dachau" loading="lazy">
-            <span class="photo-count-badge">23 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Dachau</h3>
-            <p class="trip-box-place">Dachau, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-danimarca.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Danimarca_Danimarca_sito_27_copertina_thumb.webp" alt="Danimarca" loading="lazy">
-            <span class="photo-count-badge">65 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Danimarca</h3>
-            <p class="trip-box-place">Danimarca, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-dublino.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Dublino_Dublino_sito_16_copertina_thumb.webp" alt="Dublino" loading="lazy">
-            <span class="photo-count-badge">52 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Dublino</h3>
-            <p class="trip-box-place">Dublino, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-formentera.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Formentera_Formentera_sito_12_copertina_thumb.webp" alt="Formentera" loading="lazy">
-            <span class="photo-count-badge">34 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Formentera</h3>
-            <p class="trip-box-place">Formentera, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-londra.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Londra_Londra_sito_38_copertina_thumb.webp" alt="Londra" loading="lazy">
-            <span class="photo-count-badge">39 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Londra</h3>
-            <p class="trip-box-place">Londra, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-mosellareno.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_MosellaReno_MosellaReno_sito_13_copertina_thumb.webp" alt="Mosellareno" loading="lazy">
-            <span class="photo-count-badge">57 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Mosellareno</h3>
-            <p class="trip-box-place">Mosellareno, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-nordgermania.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_NordGermania_GermaniaNord_sito_12_copertina_thumb.webp" alt="Nordgermania" loading="lazy">
-            <span class="photo-count-badge">41 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Nordgermania</h3>
-            <p class="trip-box-place">Nordgermania, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-normandia.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Normandia_Normandia_sito_15_copertina_thumb.webp" alt="Normandia" loading="lazy">
-            <span class="photo-count-badge">42 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Normandia</h3>
-            <p class="trip-box-place">Normandia, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-olanda.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Olanda_Olanda_sito_97_copertina_thumb.webp" alt="Olanda" loading="lazy">
-            <span class="photo-count-badge">206 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Olanda</h3>
-            <p class="trip-box-place">Olanda, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-parigi.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Parigi_Parigi_sito_17_copertina_thumb.webp" alt="Parigi" loading="lazy">
-            <span class="photo-count-badge">38 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Parigi</h3>
-            <p class="trip-box-place">Parigi, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-portogallo.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Portogallo_Portogallo_sito_21_copertina_thumb.webp" alt="Portogallo" loading="lazy">
-            <span class="photo-count-badge">56 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Portogallo</h3>
-            <p class="trip-box-place">Portogallo, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-praga.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Praga_Praga_sito_6_copertina_thumb.webp" alt="Praga" loading="lazy">
-            <span class="photo-count-badge">42 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Praga</h3>
-            <p class="trip-box-place">Praga, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-provenza.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Provenza_Provenza_sito_35_copertina_thumb.webp" alt="Provenza" loading="lazy">
-            <span class="photo-count-badge">66 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Provenza</h3>
-            <p class="trip-box-place">Provenza, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-santorini.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Santorini_Santorini_sito_54_copertina_thumb.webp" alt="Santorini" loading="lazy">
-            <span class="photo-count-badge">70 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Santorini</h3>
-            <p class="trip-box-place">Santorini, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-sudgermania.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_SudGermania_GermaniaSud_sito_1_copertina_thumb.webp" alt="Sudgermania" loading="lazy">
-            <span class="photo-count-badge">71 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Sudgermania</h3>
-            <p class="trip-box-place">Sudgermania, Europa</p>
-        </div>
-    </a>
-    
-    <a href="viaggio-europa-svalbard.html" class="trip-selector-box">
-        <div class="trip-box-thumb">
-            <img src="assets/images/001_Viaggi_Europa_Svalbard_Svalbard_sito_6_copertina_thumb.webp" alt="Svalbard" loading="lazy">
-            <span class="photo-count-badge">35 foto</span>
-        </div>
-        <div class="trip-box-body">
-            <h3>Svalbard</h3>
-            <p class="trip-box-place">Svalbard, Europa</p>
-        </div>
-    </a>
-    
 </div>
+<nav class="area-switch-bar area-switch-bottom" aria-label="Aree Foto in Viaggio">
+    <a href="foto-viaggio-italia.html" class="area-chip ">Italia (0 viaggi)</a>
+    <a href="foto-viaggio-europa.html" class="area-chip active">Europa (0 viaggi)</a>
+    <a href="foto-viaggio-stati-uniti.html" class="area-chip ">Stati Uniti (0 viaggi)</a>
+    <a href="foto-viaggio-asia-africa.html" class="area-chip ">Asia&amp;Africa (0 viaggi)</a>
+</nav>
 
     </main>
 
@@ -359,6 +142,7 @@
                         localStorage.setItem('sp-theme', nextTheme);
                     } catch (e) {}
                     aggiornaUITheme(nextTheme);
+                    if (window.spInviaTemaAnteprima) window.spInviaTemaAnteprima(nextTheme);
                 });
             }
         })();
@@ -459,5 +243,101 @@
         });
     </script>
     
+    <script>
+    (function () {
+        const DIMENSIONI = { tablet: { w: 820, h: 1180, etichetta: 'Tablet' }, mobile: { w: 390, h: 844, etichetta: 'Cellulare' } };
+        const inFrame = document.documentElement.classList.contains('in-preview-frame');
+
+        // Dentro l'anteprima: accetta il cambio tema inviato dalla pagina esterna
+        if (inFrame) {
+            window.addEventListener('message', function (e) {
+                if (e.source !== window.parent || !e.data || (e.data.spTheme !== 'dark' && e.data.spTheme !== 'light')) return;
+                document.documentElement.setAttribute('data-theme', e.data.spTheme);
+                const scuro = e.data.spTheme === 'dark';
+                const ic = document.getElementById('themeIcon'), lb = document.getElementById('themeLabel'), bt = document.getElementById('themeToggle');
+                if (ic) ic.innerHTML = scuro ? '&#9728;' : '&#9790;';
+                if (lb) lb.textContent = scuro ? 'Chiaro' : 'Scuro';
+                if (bt) { bt.setAttribute('title', scuro ? 'Passa a layout chiaro' : 'Passa a layout scuro'); bt.setAttribute('aria-pressed', scuro ? 'true' : 'false'); }
+            });
+            return;
+        }
+
+        const botoni = Array.from(document.querySelectorAll('.view-switch-btn'));
+        const header = document.querySelector('.site-header');
+        if (!botoni.length || !header) return;
+        let overlay = null, frame = null, corrente = null;
+
+        function temaAttuale() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        window.spInviaTemaAnteprima = function (tema) {
+            if (frame && frame.contentWindow) frame.contentWindow.postMessage({ spTheme: tema }, '*');
+        };
+
+        function adattaCornice() {
+            if (!overlay) return;
+            const top = header.offsetHeight;
+            overlay.style.top = top + 'px';
+            const d = DIMENSIONI[corrente];
+            const dispH = window.innerHeight - top - 32;
+            const dispW = window.innerWidth - 32;
+            const h = Math.max(320, Math.min(d.h, dispH));
+            const w = Math.min(d.w, dispW);
+            frame.style.width = w + 'px';
+            frame.style.height = h + 'px';
+        }
+
+        function chiudi() {
+            if (overlay) { overlay.remove(); overlay = null; frame = null; }
+            corrente = null;
+            document.body.classList.remove('preview-attiva');
+            botoni.forEach(function (b) {
+                const att = b.getAttribute('data-view') === 'desktop';
+                b.classList.toggle('active', att);
+                b.setAttribute('aria-pressed', att ? 'true' : 'false');
+            });
+            try { sessionStorage.removeItem('sp-view'); } catch (e) {}
+        }
+
+        function apri(modo) {
+            if (!DIMENSIONI[modo]) return;
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.className = 'preview-overlay';
+                overlay.innerHTML = '<div class="preview-etichetta"></div><iframe class="preview-frame" title="Anteprima del sito"></iframe>';
+                document.body.appendChild(overlay);
+                frame = overlay.querySelector('iframe');
+                frame.addEventListener('load', function () { window.spInviaTemaAnteprima(temaAttuale()); });
+                frame.src = window.location.href;
+            }
+            corrente = modo;
+            overlay.querySelector('.preview-etichetta').textContent = DIMENSIONI[modo].etichetta + ' \u2022 ' + DIMENSIONI[modo].w + ' px \u2022 premi il pulsante desktop (o Esc) per tornare alla versione completa';
+            document.body.classList.add('preview-attiva');
+            botoni.forEach(function (b) {
+                const att = b.getAttribute('data-view') === modo;
+                b.classList.toggle('active', att);
+                b.setAttribute('aria-pressed', att ? 'true' : 'false');
+            });
+            try { sessionStorage.setItem('sp-view', modo); } catch (e) {}
+            adattaCornice();
+        }
+
+        botoni.forEach(function (b) {
+            b.addEventListener('click', function () {
+                const modo = b.getAttribute('data-view');
+                if (modo === 'desktop' || corrente === modo) chiudi(); else apri(modo);
+            });
+        });
+        window.addEventListener('resize', adattaCornice);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay && !document.getElementById('lightbox').classList.contains('open')) chiudi(); });
+
+        // Se si cambia pagina dal menu principale, l'anteprima resta attiva
+        try {
+            const salvato = sessionStorage.getItem('sp-view');
+            if (salvato && window.matchMedia('(min-width: 1000px)').matches) apri(salvato);
+        } catch (e) {}
+    })();
+    </script>
 </body>
 </html>
